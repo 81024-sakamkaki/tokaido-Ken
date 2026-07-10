@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>✨３班特製！超エンタメ東海道クイズ✨</title>
+    <style>
+        body { font-family: "Hiragino Mincho Pro", "Sawarabi Mincho", serif; text-align: center; background: #e0f7fa; padding: 20px; overflow-x: hidden; }
+        
+        .card { background: white; padding: 20px; border-radius: 10px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: left; position: relative; border: 2px solid #3e2723; }
+
+        h1 { color: #3e2723; text-align: center; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); font-size: 30px; font-weight: bold; }
+
+        .question-text { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #3e2723; border-bottom: 2px solid #3e2723; padding-bottom: 5px; }
+        
+        button { display: block; width: 100%; margin: 10px 0; padding: 12px; font-size: 16px; cursor: pointer; border-radius: 5px; border: 1px solid #3e2723; background: #fffde7; text-align: left; transition: all 0.2s ease; font-family: inherit; }
+        button:hover { background: #fff59d; transform: scale(1.02); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        
+        .btn-center { text-align: center; }
+        .btn-center button { display: inline-block; width: auto; padding: 12px 30px; font-weight: bold; background: #3e2723; color: #fffde7; text-align: center; }
+        .btn-center button:hover { background: #5d4037; }
+        
+        .score-zone { text-align: center; font-size: 20px; font-weight: bold; color: #3e2723; }
+        ul { padding-left: 20px; line-height: 1.6; list-style-type: cjk-ideographic; }
+        li { margin-bottom: 8px; }
+        
+        .sound-ctrl { text-align: center; margin-bottom: 15px; }
+        .sound-ctrl button { display: inline-block; width: auto; padding: 12px 30px; font-size: 18px; background: #8d6e63; color: white; border: none; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 5px; }
+        .sound-ctrl button:hover { background: #a1887f; }
+        
+        .result-ox { font-size: 40px; font-weight: bold; text-align: center; margin-bottom: 10px; animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        .correct-ans { color: #2e7d32; text-shadow: 0 0 10px rgba(46,125,50,0.2); }
+        .wrong-ans { color: #c62828; text-shadow: 0 0 10px rgba(198,40,40,0.2); }
+        .aori-text { font-size: 20px; color: #d32f2f; font-weight: bold; text-align: center; margin-bottom: 15px; background: #ffebee; padding: 8px; border-radius: 5px; border: 1px solid #ffcdd2; }
+
+        .fade-in-effect { animation: fadeInFrame 0.3s ease-out forwards; }
+        @keyframes fadeInFrame {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation-box { background: #fdfae6; padding: 15px; border-radius: 5px; border-left: 5px solid #3e2723; margin-top: 15px; line-height: 1.5; border: 1px solid #3e2723; }
+        .rank-text { font-size: 24px; color: #d84315; margin: 15px 0; font-weight: bold; }
+        
+        .form-btn { background: #673ab7 !important; color: white !important; font-weight: bold; margin-top: 20px !important; text-align: center !important; font-size: 18px !important; box-shadow: 0 4px 10px rgba(103,58,183,0.3); animation: pulse 1.5s infinite; border: none; }
+        .form-btn:hover { background: #512da8 !important; }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .secret-code-box { background: #fff3e0; border: 2px dashed #ff9800; padding: 15px; border-radius: 5px; margin: 15px 0; font-size: 28px; color: #e65100; font-weight: bold; letter-spacing: 4px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .particle { position: fixed; width: 10px; height: 10px; opacity: 0.8; z-index: 999; pointer-events: none; border-radius: 2px; }
+        
+        .ukiyoe-img { display: block; max-width: 100%; max-height: 250px; object-fit: contain; margin: 12px auto; border: 2px solid #3e2723; border-radius: 4px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <h1>✨ ３班特製！超エンタメ東海道クイズ ✨</h1>
+    
+    <div class="sound-ctrl">
+        <button id="bgm-toggle-btn" onclick="toggleBGM()">🎧 【超大音量ノリノリBGM】をオンにする！</button>
+    </div>
+
+    <div class="card fade-in-effect" id="quiz-container">
+        <p class="question-text" style="text-align: center;">⚠️ クイズを始めるまえのちゅういじこう ⚠️</p>
+        <img src="image_72788a.jpg" alt="東海道五十三次 浮世絵" class="ukiyoe-img" onerror="this.style.display='none'">
+        <hr>
+        <ul>
+            <li><strong>無断転載（むだんてんさい）の禁止：</strong> このクイズの文章やプログラムを、３班にないしょでほかのサイトやSNSに勝手にコピーして貼り付けたりしないでネ。</li>
+            <li><strong>みんなで仲良く遊ぼう：</strong> クイズの答えを大声でさけんだり、お友達にネタバレしたりしないで、みんなで楽しく挑戦してネ。</li>
+            <li><strong>まじめにお勉強しよう：</strong> 東海道五十三次の歴史を楽しく学ぶためのクイズだヨ。満点を目指してがんばってネ！</li>
+        </ul>
+        <hr>
+        <div class="btn-center">
+            <button onclick="startQuiz()">ちゅういじこうを読んでクイズをスタート！ 🎉</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            { q: "1. 東海道のスタート地点である江戸の「日本橋」だけど、ここには現代でも日本の道路にとって、とっても重要な『ある基準』があるんだヨ❗それって何かな❓", a: ["日本全国の道路の距離（きょり）をはかる、すべての出発点（道路元標）", "日本で一番最初に作られた、自動販売機が置いてある場所", "お殿様が毎日お散歩をスタートさせる場所"], correct: 0, exp: "日本橋の真ん中には「日本国道路元標（どうろげんぴょう）」というプレートがあって、ここから全国（京都や青森など）への距離がすべて計算されているんだヨ！日本の道路のバッチリ中心地なんだネ。🗾" , img: "https://pub-c5e31b5cdafb419a86475437d32eaec5.r2.dev/01_nihonbashi.jpg", aori: "おろろ？そこは旅のスタート地点だヨ〜！迷子になっちゃった？🤪" },
+            { q: "2. 大磯と小田原の間にある「押切（おしきり）」などにも作られた、旅人が距離を知るための「一里塚（いちりづか）」。これって約何キロメートルごとに作られていたかな❓", a: ["約4キロメートルごと", "約40キロメートルごと", "約400メートルごと"], correct: 0, exp: "「一里」は江戸時代の単位で、今の長さでいうと「約4キロメートル」なんだヨ。旅人たちは一里塚を見つけるたびに、「よし、次の4キロを歩ききったぞ！」って休憩（きゅうけい）の目安にしていたんだネ。歩くスピードの計算もできて便利だったんだヨ！✨", img: "https://pub-c5e31b5cdafb419a86475437d32eaec5.r2.dev/02_ichirizuka.jpg", aori: "あれれ〜？距離感がバグっちゃったかな？歩き疲れてヘトヘトかも！🏃💦" },
+            { q: "3. 昔の東海道の大きな川（大井川など）には、江戸を守るためにあえて橋が架けられなかったから「川越人足（かわごえにんそく）」というプロの人に担いどもらって渡ったんだヨ。じゃあ、大雨で川の水が増えすぎで渡れなくなることを何て呼んでいたかな❓", a: ["川止め（かわどめ）", "川休み（かわやすみ）", "川プール（かわぷーる）"], correct: 0, exp: "川の水深が深くなって危険なレベルになると「川止め」といって、水が減るまで何日も近くの宿場町でお休みしなければならなかったんだヨ。予定が遅れちゃうし、宿代（ホテル代）も余計にかかって旅人は大ピンチになったんだネ！💦", img: "https://pub-c5e31b5cdafb419a86475437d32eaec5.r2.dev/03_oigawa.jpg", aori: "ぶぶーっ！川にドボーン！ザブザブ流されちゃった〜！🏊‍♂️🌊" },
+            { q: "4. 平塚宿の手前にある川は、お殿様の源頼朝（みなもとのよりとも）が乗っていた大切なお馬さんが暴れてドボーンと入っちゃった歴史から名前がついたんだヨ❗その川の今の正式な名前は何かな❓", a: ["相模川（さがみがわ）", "多摩川（たまがわ）", "荒川（あらかわ）"], correct: 0, exp: "頼朝のお馬さんが入っちゃったから昔は「馬入川（ばにゅうがわ）」って呼ばれていて、今の「相模川」の下流（海に近いところ）のことなんだヨ！平塚の歴史にとっても深く関係している川なんだネ。🐎", img: "https://pub-c5e31b5cdafb419a86475437d32eaec5.r2.dev/04_hiratsuka.jpg", aori: "ヒヒーン！お馬さんといっしょに暴れちゃったみたいだネ！🐴ぴょーん" },
+            { q: "5. 小田原宿の名物として、旅人がお守り代わりに必ず買った有名なお薬「ういろう（透頂香）」。これを口に入れると、旅人にどんな良い効果があったのかな❓", a: ["口の中がスーッとスッキリして、歩き疲れた体がシャキッと元気になった", "足の裏の筋肉がムキミキになって、新幹線より速く走れるようになった", "お腹がいっぱいになって、3日間ご飯を食べなくてよくなった"], correct: 0, exp: "ういろうはハッカなどの独特な匂いがするお薬で、頭をシャキッとさせたり、疲れを吹き飛ばしたりする常備薬（じょうびやく）だったんだヨ。ちなみに江戸時代のお薬や銀貨の重さを表す単位を『匁（もんめ）』と言って、10匁は今の約37.5グラムにあたるんだヨ！お薬の調合にも大活躍な単位だったんだネ。💊" , img: "https://pub-c5e31b5cdafb419a86475437d32eaec5.r2.dev/05_odawara.jpg", aori: "ザンネン！新幹線より速く走れるわけないでしょ〜！うぷぷっ🚅💨" },
+            { q: "6. 箱根の急な山道を登るとき、雨が降ると地面がドロドロになって滑って危ないから、江戸幕府が大量の大きな石を敷き詰めて作った美しい道の下を何ていうかな❓", a: ["石畳（いしだたみ）", "アスファルト", "コンクリート"], correct: 0, exp: "ゴロゴロした大きな石をパズルのようにキレイに並べた「石畳」の道だヨ！これのおかげで、雨の日でも滑らずに箱根の山を越えることができたんだネ。今でも箱根に行くと、江戸時代の石畳がそのまま残っていて歩くことができるヨ。🌲" , img: "https://pub-c5e31b5cdafb419a86475437d32eaec5.r2.dev/06_hakone.jpg", aori: "おっとっと！つるんって滑って、箱根の山から転げ落ちちゃったヨ！岩ゴローン⛰️" },
+            { q: "7. 「箱根関所（はこねせきしょ）」では、江戸の町を悪い敵から守るためにパスポートや荷物をめちゃくちゃ厳しくチェックしていたんだヨ。そのとき、特に目を光らせて見張っていた有名な取り盛り限りの言葉は何かな❓", a: ["入鉄砲に出女（いりてっぽうに出おんな）", "入カレーに出ピザ", "入スマホに出テレビ"], correct: 0, exp: "江戸に武器が入ってくること（入鉄砲）と、江戸に人質として置いてあるお殿様の奥さんたちが自分の国へ逃げ出すこと（出女）を、何よりも厳しくチェックしていたんだヨ。とっても緊張感のある場所だったんだネ！🕵️", img: "https://pub-c5e31b5cdafb419a86475437d32eaec5.r2.dev/07_sekisho.jpg", aori: "はい、おまわりさんコイツです！怪しいから関所でタイホされちゃったネ！👮‍♂️🚨" },
+            { q: "8. 東海道には全部で「53」の宿場町（ホテル街）があったけど、お殿様（大名）や身分の高い貴族だけが泊まることができる、一番豪華で特別な指定宿（高級ホテル）のことを何て呼んだかな❓", a: ["本陣（ほんじん）", "旅籠（はたご）", "カプセルホテル"], correct: 0, exp: "お殿様専用のいちばん格式高い高級宿を「本陣（ほんじん）」、その予備を「脇本陣（わきほんじん）」って言うんだヨ！ちなみに、一般の普通の旅人たちがご飯を食べて泊まる普通の宿屋さんは「旅籠（はたご）」って呼んでいたんだネ。🏠", img: "https://pub-c5e31b5cdafb419a86475437d32eaec5.r2.dev/08_honjin.jpg", aori: "ぶっぶー！江戸時代にカプセルホテルがあったら近未来すぎるヨ！ウケる〜ハハッ🤣" },
+            { q: "9. 宿場から宿場へと、手紙や大切な荷物を全力疾走のリレーでつないで、信じられないスピードで遠くまで運んだ江戸時代の配達員（郵便屋さん）を何ていうかな❓", a: ["飛脚（ひきゃく）", "トラック運転手", "ドローン"], correct: 0, exp: "「飛脚」は走るのがめちゃくちゃ速くて、江戸（東京）から京都までの遠い距離を、なんとわずか数日で届ける超特急の飛脚もいたんだヨ！日本の陸上選手もびっくりな、すごい体力とスピードの持ち主だったんだネ。🏃", img: "https://pub-c5e31b5cdafb419a86475437d32eaec5.r2.dev/09_hikaku.jpg", aori: "ちがうよーん！ドローンが飛んでたら歴史が変わっちゃうヨ！🚁ぷーん" },
+            { q: "10. 三島宿（静岡県）に無事にたどり着いた旅人が、長い旅の安全を神様にお願いしにいった、源頼朝も大勝利の祈願をしたという、とっても格式高い神社の名前は何かな❓", a: ["三嶋大社（みしまたいしゃ）", "鶴岡八幡宮（つるがおかはちまんぐう）", "伊勢神宮（いせじんぐう）"], correct: 0, exp: "三島宿にある「三嶋大社」は、伊豆国（いずのくに）で一番偉い神社だヨ。源頼朝が「平氏を倒して新しい幕府を作るぞ！」ってお祈りをして、見事に大勝利したことから、縁起が良いパワースポットとして昔から大人気だったんだネ！⛩️" , img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Tokaido_Mishima_by_Hiroshige.jpg/640px-Tokaido_Mishima_by_Hiroshige.jpg", aori: "あちゃー！最後の最後で大失敗！神様にお祈りしなおしてきてネ！⛩️🙏" }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+        let audioCtx = null;
+        let isSoundOn = false;
+        let bgmInterval = null;
+
+        function playTone(freq, type, duration, volume = 0.8) { 
+            if (!isSoundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) { console.log(e); }
+        }
+
+        function startLoopingBGM() {
+            if (bgmInterval) clearInterval(bgmInterval);
+            const melody = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23]; 
+            let step = 0;
+            
+            bgmInterval = setInterval(() => {
+                if (!isSoundOn) { clearInterval(bgmInterval); return; }
+                playTone(melody[step % melody.length], 'square', 0.12, 0.2);
+                step++;
+            }, 200); 
+        }
+
+        function toggleBGM() {
+            isSoundOn = !isSoundOn;
+            const btn = document.getElementById("bgm-toggle-btn");
+            if (isSoundOn) {
+                btn.innerText = "🎵 大音量BGM再生中！(おすと止まるヨ)";
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                startLoopingBGM();
+            } else {
+                btn.innerText = "🎧 【超大音量ノリノリBGM】をオンにする！";
+                if (bgmInterval) clearInterval(bgmInterval);
+            }
+        }
+
+        function startQuiz() {
+            showQuestion();
+        }
+
+        function triggerFadeIn() {
+            const container = document.getElementById("quiz-container");
+            container.classList.remove("fade-in-effect");
+            void container.offsetWidth; 
+            container.classList.add("fade-in-effect");
+        }
+
+        function showQuestion() {
+            const container = document.getElementById("quiz-container");
+            triggerFadeIn();
+            
+            if (currentIdx >= quizData.length) {
+                let rank = "";
+                let comment = "";
+                let formAndSecretHtml = ""; 
+                
+                if (score === 10) { 
+                    rank = "👑 【ランキング第1位：ウルトラ東海道マスター】 👑";
+                    comment = "文句なしの完全全問正解！東海道の歴史を完璧にマスターした、３班が誇る最高のクイズキングだネッッ💯👑🌟";
+                    
+                    formAndSecretHtml = `
+                        <div style="text-align:center;">
+                            <p style="font-weight:bold; color:#e65100; margin-bottom:5px;">🔑 満点者限定！３班秘密の暗号 🔑</p>
+                            <div class="secret-code-box">TOFU</div>
+                            <p style="font-size:12px; color:#666;">※この暗号を３班のメンバーに教えてネ！</p>
+                        </div>
+                        <hr>
+                        <p style="font-size:16px; font-weight:bold; color:#673ab7;">👇 自分のスコアを３班のランキングに登録しよう！ 👇</p>
+                        <button class="form-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSd8sGEbQR4b7XnlxdmQxe91gUGd0xmNzG2NTHDnHuHfRHH3pQ/viewform?usp=publish-editor', '_blank')">💜 スコアをランキングに登録する（Googleフォームへ） 💜</button>
+                        <hr>
+                    `;
+                    
+                    setTimeout(() => playTone(523.25, 'square', 0.15, 0.4), 0);   
+                    setTimeout(() => playTone(659.25, 'square', 0.15, 0.4), 150); 
+                    setTimeout(() => playTone(783.99, 'square', 0.15, 0.4), 300); 
+                    setTimeout(() => playTone(1046.50, 'square', 0.6, 0.5), 450); 
+
+                    for(let i=0; i<100; i++) { setTimeout(createParticle, i * 30); } 
+
+                } else if (score >= 8) {
+                    rank = "🏅 【ランキング第2位：ベテラン旅人】";
+                    comment = "めちゃくちゃお見事！東海道の歴史や宿場町について、とっても詳しくなれたネ！大活躍まちがいなし👍🔥";
+                    formAndSecretHtml = `<p style="color:#d32f2f; font-weight:bold;">⚠️ あと少し！全問正解（10点）すると、秘密の暗号とランキング登録ボタンが出現するヨ！</p><hr>`;
+                } else if (score >= 5) {
+                    rank = "🏃 【ランキング第3位：かけだし旅人】";
+                    comment = "半分以上正解できて素晴らしいヨ！解説をよく読んで、もう一回挑戦すれば絶対に満点がとれるハズ(≡^∇^≡)";
+                    formAndSecretHtml = `<p style="color:#d32f2f; font-weight:bold;">⚠️ 全問正解（10点）すると、秘密の暗号とランキング登録ボタンが出現するヨ！</p><hr>`;
+                } else {
+                    rank = "🎒 【ランキング第4位：お留守番（おるすばん）さん】";
+                    comment = "クイズに挑戦してくれてありがとう！３班の解説を読んで、みんなで一緒に賢くなろうネ(^_−)−☆";
+                    formAndSecretHtml = `<p style="color:#d32f2f; font-weight:bold;">⚠️ 全問正解（10点）すると、秘密の暗号とランキング登録ボタンが出現するヨ！</p><hr>`;
+                }
+
+                container.innerHTML = `
+                    <div class="score-zone">
+                        <h2>🎉 クイズ終了！ 🎉</h2>
+                        <p>クイズの結果は...【${score} / 10問正解】だヨ！</p>
+                        <div class="rank-text">${rank}</div>
+                        <p>${comment}</p>
+                        <hr>
+                        ${formAndSecretHtml}
+                        <div class="btn-center">
+                            <button onclick="location.reload()">もう一度最初から挑戦する！ 🔄</button>
+                        </div>
+                    </div>`;
+                return;
+            }
+            
+            const data = quizData[currentIdx];
+            let qHtml = `<p class="question-text">${data.q}</p>`;
+            if(data.img) {
+                // 画像の読み込みに失敗(ブロック)されたら、自動で非表示（スキップ）にしてバツ印を出さないように対策したヨ！
+                qHtml += `<img src="${data.img}" alt="東海道宿場町アート" class="ukiyoe-img" onerror="this.style.display='none'">`;
+            }
+            container.innerHTML = `
+                ${qHtml}
+                <div id="answers"></div>
+            `;
+            
+            const answersDiv = document.getElementById("answers");
+            const originalCorrectText = data.a[data.correct];
+            
+            let shuffledAnswers = [...data.a];
+            for (let i = shuffledAnswers.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledAnswers[i], shuffledAnswers[j]] = [shuffledAnswers[j], shuffledAnswers[i]];
+            }
+            
+            shuffledAnswers.forEach((text) => {
+                const btn = document.createElement("button");
+                btn.innerText = text;
+                btn.onclick = () => {
+                    let isCorrect = (text === originalCorrectText);
+                    if (isCorrect) {
+                        score++;
+                        playTone(880, 'square', 0.1, 0.4);
+                        setTimeout(() => playTone(1320, 'square', 0.15, 0.4), 80);
+                        for(let i=0; i<20; i++) { createParticle(); }
+                    } else {
+                        playTone(220, 'square', 0.3, 0.4);
+                    }
+                    showExplanation(isCorrect, data.exp, originalCorrectText, data.aori);
+                };
+                answersDiv.appendChild(btn);
+            });
+        }
+
+        function showExplanation(isCorrect, expText, correctAnsText, aoriText) {
+            const container = document.getElementById("quiz-container");
+            triggerFadeIn(); 
+            
+            let oxHeader = "";
+            if (isCorrect) {
+                oxHeader = '<div class="result-ox correct-ans">⭕️ 正解！！</div>';
+            } else {
+                oxHeader = `
+                    <div class="result-ox wrong-ans">❌ 残念！！</div>
+                    <div class="aori-text">😜 ${aoriText}</div>
+                    <div style="text-align:center; font-size:18px; margin-bottom:10px; font-weight:bold; color:#e53935;">
+                        正しい答えは... 【 ${correctAnsText} 】 だったヨ！
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = `
+                ${oxHeader}
+                <hr>
+                <p class="question-text" style="color:#3e2723; text-align:center;">💡 ３班による解説（かいせつ） 💡</p>
+                <div class="explanation-box">
+                    ${expText}
+                </div>
+                <hr>
+                <div class="btn-center">
+                    <button onclick="nextQuestion()">次の問題へすすむ ➡️</button>
+                </div>
+            `;
+        }
+
+        function nextQuestion() {
+            currentIdx++;
+            showQuestion();
+        }
+
+        function createParticle() {
+            const p = document.createElement("div");
+            p.classList.add("particle");
+            document.body.appendChild(p);
+            
+            const colors = ["#ffeb3b", "#e91e63", "#2196f3", "#4caf50", "#ff9800", "#9c27b0"];
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            const x = Math.random() * window.innerWidth;
+            const y = -10;
+            p.style.left = x + "px";
+            p.style.top = y + "px";
+            
+            let speedY = Math.random() * 5 + 2;
+            let speedX = Math.random() * 4 - 2;
+            let currentY = y;
+            let currentX = x;
+            
+            const timer = setInterval(() => {
+                currentY += speedY;
+                currentX += speedX;
+                p.style.top = currentY + "px";
+                p.style.left = currentX + "px";
+                
+                if (currentY > window.innerHeight) {
+                    clearInterval(timer);
+                    p.remove();
+                }
+            }, 20);
+        }
+    </script>
+</body>
+</html>
